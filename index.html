@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qhemmy & Temmy | New Single</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #9b5de5;
+            --secondary: #00bbf9;
+            --dark: #121212;
+            --dark-gray: #1e1e1e;
+            --light-gray: #2d2d2d;
+            --text: #f5f5f5;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        /* Main Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Welcome Section */
+        #welcome {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.9)), 
+                        url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+        
+        .welcome-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .welcome-content p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(155, 93, 229, 0.3);
+        }
+        
+        /* Listen Button Styles */
+        .listen-btn {
+            display: inline-block;
+            background: linear-gradient(to right, #1DB954, #1ED760);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(29, 185, 84, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .listen-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(29, 185, 84, 0.5);
+            background: linear-gradient(to right, #1ED760, #1DB954);
+        }
+        
+        .listen-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .listen-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        /* Artists Section - UPDATED for better image fitting */
+        .artists-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .artist-card {
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .artist-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .artist-img {
+            height: 350px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* UPDATED: Ensures images fit perfectly */
+        .artist-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .artist-card:hover .artist-img img {
+            transform: scale(1.05);
+        }
+        
+        .artist-info {
+            padding: 25px;
+        }
+        
+        .artist-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .artist-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Biography Section */
+        #biography {
+            background-color: var(--dark-gray);
+        }
+        
+        .bio-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .bio-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .bio-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            object-fit: cover;
+            height: 400px;
+        }
+        
+        .bio-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .bio-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .facebook:hover {
+            background-color: #1877F2;
+        }
+        
+        .instagram:hover {
+            background: linear-gradient(45deg, #405DE6, #E1306C);
+        }
+        
+        .twitter:hover {
+            background-color: #1DA1F2;
+        }
+        
+        .tiktok:hover {
+            background-color: #000000;
+        }
+        
+        /* Song Section - UPDATED for side-by-side layout */
+        .song-container {
+            display: flex;
+            align-items: flex-start; /* Changed from center to flex-start */
+            gap: 60px; /* Increased gap for better spacing */
+            flex-wrap: wrap;
+        }
+        
+        .song-cover {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px; /* Added max-width */
+            text-align: center;
+        }
+        
+        .song-cover a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .song-cover-img {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .song-cover a:hover .song-cover-img {
+            transform: scale(1.02);
+        }
+        
+        .song-details {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px; /* Added max-width */
+        }
+        
+        .song-title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .release-date {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .song-info h3 {
+            font-size: 1.5rem;
+            margin: 25px 0 10px;
+            color: var(--secondary);
+        }
+        
+        .song-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Thank You Section */
+        #thankyou {
+            background-color: var(--dark-gray);
+            text-align: center;
+        }
+        
+        .thankyou-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .thankyou-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .thankyou-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            font-style: italic;
+            margin-top: 40px;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .welcome-content h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .artist-name {
+                font-size: 1.5rem;
+            }
+            
+            .artist-img {
+                height: 300px;
+            }
+            
+            .listen-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .song-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .song-cover, .song-details {
+                max-width: 100%;
+            }
+            
+            .song-title {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .welcome-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .artist-img {
+                height: 250px;
+            }
+            
+            .listen-btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+            
+            .song-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Fallback for missing images */
+        .artist-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            opacity: 0.7;
+            display: none;
+        }
+        
+        .artist-img::after {
+            content: 'Artist Image';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        .artist-img img[src=""] + .artist-img::before,
+        .artist-img:not(:has(img))::before,
+        .artist-img img[src=""] + .artist-img::after,
+        .artist-img:not(:has(img))::after {
+            display: block;
+        }
+        
+        /* Image link styling */
+        .image-link {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .image-link:hover::after {
+            content: 'Click to view';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Qhemmy<span>&</span>Temmy</div>
+            <nav>
+                <ul>
+                    <li><a href="#welcome">Home</a></li>
+                    <li><a href="#artists">Artists</a></li>
+                    <li><a href="#biography">Biography</a></li>
+                    <li><a href="#song">Song</a></li>
+                    <li><a href="#thankyou">Thank You</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Welcome Section -->
+    <section id="welcome">
+        <div class="container welcome-content">
+            <h1>Qhemmy ft Temmy Raps</h1>
+            <p>Present their debut collaborative single</p>
+            <h2 style="font-size: 3rem; margin-bottom: 30px;">"Go And Glow"</h2>
+            <p>A fusion of Afro beats and Gospel.</p>
+            <a href="#song" class="btn">Explore the Song</a>
+        </div>
+    </section>
+
+    <!-- Artists Section -->
+    <section id="artists">
+        <div class="container">
+            <h2 class="section-title">The Artists</h2>
+            <div class="artists-container">
+                <!-- Artist 1 -->
+                <div class="artist-card">
+                    <div class="artist-img">
+                        <!-- Qhemmy image -->
+                        <a href="https://ibb.co/RpRQDJ41" target="_blank" class="image-link">
+                            <img src="https://i.ibb.co/27GckpYw/kemi4.jpg" alt="Qhemmy - Gospel Singer & Songwriter">
+                        </a>
+                    </div>
+                    <div class="artist-info">
+                        <h3 class="artist-name">Qhemmy</h3>
+                        <span class="artist-role">Gospel Singer & Songwriter</span>
+                        <p>Qhemmy brings angelic vocals and spiritually uplifting lyrics that resonate with emotional depth. Her soulful sound has captivated gospel audiences worldwide.</p>
+                    </div>
+                </div>
+                
+                <!-- Artist 2 -->
+                <div class="artist-card">
+                    <div class="artist-img">
+                        <!-- Temmy image -->
+                        <a href="https://imgbb.com/" target="_blank" class="image-link">
+                            <img src="https://i.ibb.co/JFwmSkLS/temi1.jpg" alt="Temmy - Gospel Rapper">
+                        </a>
+                    </div>
+                    <div class="artist-info">
+                        <h3 class="artist-name">Temmy Raps</h3>
+                        <span class="artist-role">Gospel Rapper</span>
+                        <p>Temmy creates powerful gospel rap that blends contemporary hip-hop with spiritual messages, pushing the boundaries of gospel music while staying true to its roots.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biography Section -->
+    <section id="biography">
+        <div class="container">
+            <h2 class="section-title">Biography</h2>
+            <div class="bio-container">
+                <div class="bio-img">
+                    <!-- Biography image -->
+                    <a href="https://ibb.co/Wvj6T2fj" target="_blank" class="image-link">
+                        <img src="https://i.ibb.co/JjgKhsHg/kemi2.jpg" alt="Qhemmy">
+                    </a>
+                </div>
+                <div class="bio-content">
+                    <h3>About Qhemmy</h3>
+                    <p>Onasanya Oluwakemi, aka Qhemmy is a Nigerian gospel singer, entrepreneur, broadcaster, and media personality known for uplifting Christian music, with releases on platforms like Audiomack and SoundCloud, and active presence on social media like Facebook and Instagram. She's recognized as a versatile artist and often shares her faith-based music and ministry updates online.</p>
+                    
+                    <p>Starting her musical journey in church choirs from a young age, Qhemmy developed a unique style that blends traditional gospel with contemporary African sounds. Her mission is to spread hope and faith through her music.</p>
+                    
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/onasanya.adenikemi" target="_blank" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/onasanyaqhemmy/" target="_blank" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Chemmie04" target="_blank" class="social-link twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@qhemmy?lang=en" target="_blank" class="social-link tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Song Details Section -->
+    <section id="song">
+        <div class="container">
+            <h2 class="section-title">The Single</h2>
+            <div class="song-container">
+                <div class="song-cover">
+                    <!-- Song cover image -->
+                    <a href="https://ibb.co/M5Vjp4g1" target="_blank" class="image-link">
+                        <img src="https://i.ibb.co/mFqYtwRy/kemi5.jpg" alt="Go And Glow Cover Art" class="song-cover-img">
+                    </a>
+                </div>
+                <div class="song-details">
+                    <h1 class="song-title">Go And Glow</h1>
+                    <div class="release-date">Release Date: December 31, 2025</div>
+                    
+                    <div class="song-info">
+                        <h3>Meaning of the Song</h3>
+                        <p>"Go And Glow" is a deeply emotional and spirit-filled song that captures the 
+                            transforming power of God's love. It is a testimony in sound, a journey from brokenness 
+                            to restoration, from trenches to palace, 
+                            from sin to redemption through the precious blood of Jesus Christ.</p>
+                        
+                        <h3>Inspiration Behind the Song</h3>
+                        <p>The song was birthed from a personal encounter with Jesus at a very low point in my life, 
+                            a season marked by spiritual dryness, inner struggles, and silent battles. 
+                            It was a moment where life felt like a trench: 
+                            messy, dark, and far from the palace God had promised.</p>
+                        
+                        <!-- Listen Button Section -->
+                        <div class="listen-section">
+                            <h3>Listen Now</h3>
+                            <p>Click the button below to listen to "Go And Glow" on your preferred streaming platform.</p>
+                            <!-- Add your actual music link in the href attribute below -->
+                            <a href="https://onerpm.link/232234117425" target="_blank" class="listen-btn">
+                                <i class="fas fa-headphones"></i> Click Here to Listen
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You Section -->
+    <section id="thankyou">
+        <div class="container">
+            <div class="thankyou-content">
+                <h2>Thank You</h2>
+                <p>To our fans, family, and everyone who has supported us on this journey - this collaboration represents more than just music to us. It's a testament to the power of faith and creative connection.</p>
+                <p>We poured our hearts and souls into "Go And Glow," and we're incredibly grateful that you've taken the time to listen, share, and make it part of your worship experience.</p>
+                <p>Your support means the world to us and fuels our passion to continue creating music that glorifies God, resonates with souls, and inspires faith.</p>
+                <p class="signature">With gratitude and blessings,<br><strong>Qhemmy & Temmy Raps</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px;">Qhemmy<span>&</span>Temmy</div>
+            <p class="copyright">© 2025 Qhemmy & Temmy Raps. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(18, 18, 18, 0.98)';
+            } else {
+                header.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
+            }
+        });
+        
+        // Image loading fallback
+        document.addEventListener('DOMContentLoaded', function() {
+            const artistImages = document.querySelectorAll('.artist-img img');
+            
+            artistImages.forEach(img => {
+                // Test if image loads successfully
+                img.addEventListener('error', function() {
+                    console.log('Image failed to load:', this.src);
+                    // Keep the current error handler that sets a fallback
+                });
+            });
+            
+            // Add hover effect to image links
+            const imageLinks = document.querySelectorAll('.image-link');
+            imageLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.opacity = '0.9';
+                });
+                link.addEventListener('mouseleave', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
